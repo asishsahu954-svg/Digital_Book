@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel Pro</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI',sans-serif;
+}
+
+body{
+  display:flex;
+  background:#0f172a;
+  color:white;
+  min-height:100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+  width:230px;
+  background:#020617;
+  padding:20px;
+}
+
+.sidebar h2{
+  color:#38bdf8;
+  margin-bottom:30px;
+}
+
+.sidebar a{
+  display:block;
+  color:#cbd5e1;
+  text-decoration:none;
+  padding:12px;
+  border-radius:10px;
+  margin-bottom:10px;
+  transition:0.3s;
+}
+
+.sidebar a:hover{
+  background:#1e293b;
+  color:#38bdf8;
+}
+
+/* MAIN */
+
+.main{
+  flex:1;
+  padding:20px;
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.header h1{
+  font-size:28px;
+}
+
+/* STATS */
+
+.stats{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:20px;
+  margin-bottom:25px;
+}
+
+.stat{
+  background:#1e293b;
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+}
+
+.stat h2{
+  font-size:35px;
+  color:#38bdf8;
+  margin-bottom:8px;
+}
+
+/* CARD */
+
+.card{
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border-radius:20px;
+  padding:20px;
+  overflow:auto;
+}
+
+/* TABLE */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th{
+  background:#1e293b;
+  color:#38bdf8;
+}
+
+th,td{
+  padding:15px;
+  text-align:left;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+
+/* BUTTONS */
+
+button{
+  border:none;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  margin-right:8px;
+  font-weight:bold;
+}
+
+.delete{
+  background:#ef4444;
+  color:white;
+}
+
+.reset{
+  background:#f59e0b;
+  color:black;
+}
+
+button:hover{
+  opacity:0.9;
+}
+
+/* STATUS */
+
+.loading{
+  text-align:center;
+  padding:20px;
+  color:#94a3b8;
+}
+
+.error{
+  text-align:center;
+  padding:20px;
+  color:#ef4444;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  body{
+    flex-direction:column;
+  }
+
+  .sidebar{
+    width:100%;
+    height:auto;
+  }
+
+  .sidebar a{
+    display:inline-block;
+    margin-right:10px;
+  }
+
+  .header h1{
+    font-size:22px;
+  }
+
+  table{
+    min-width:500px;
+  }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+  <h2>👑 Admin</h2>
+
+  <a href="#">Dashboard</a>
+  <a href="#">Users</a>
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+  <div class="header">
+    <h1>User Management</h1>
+  </div>
+
+  <!-- STATS -->
+
+  <div class="stats">
+
+    <div class="stat">
+      <h2 id="total">0</h2>
+      <p>Total Users</p>
+    </div>
+
+  </div>
+
+  <!-- TABLE -->
+
+  <div class="card">
+
+    <table>
+
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Username</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+
+      <tbody id="users">
+        <tr>
+          <td colspan="3" class="loading">
+            Loading users...
+          </td>
+        </tr>
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>
+
+<script>
+
+// LOAD USERS
+
+async function loadUsers(){
+
+  try{
+
+    const res = await fetch("/admin/users");
+
+    if(!res.ok){
+      throw new Error("Failed to load users");
+    }
+
+    const data = await res.json();
+
+    document.getElementById("total").innerText = data.length;
+
+    let html = "";
+
+    if(data.length === 0){
+
+      html = `
+      <tr>
+        <td colspan="3" class="loading">
+          No users found
+        </td>
+      </tr>
+      `;
+
+    }else{
+
+      data.forEach(user => {
+
+        html += `
+        <tr>
+
+          <td>${user.id}</td>
+
+          <td>${user.username}</td>
+
+          <td>
+
+            <button class="delete"
+            onclick="deleteUser(${user.id})">
+            Delete
+            </button>
+
+            <button class="reset"
+            onclick="resetPassword(${user.id})">
+            Reset
+            </button>
+
+          </td>
+
+        </tr>
+        `;
+
+      });
+
+    }
+
+    document.getElementById("users").innerHTML = html;
+
+  }catch(err){
+
+    document.getElementById("users").innerHTML = `
+    <tr>
+      <td colspan="3" class="error">
+        Cannot connect to server
+      </td>
+    </tr>
+    `;
+
+    console.log(err);
+
+  }
+
+}
+
+/* DELETE USER */
+
+async function deleteUser(id){
+
+  const ok = confirm("Delete this user permanently?");
+
+  if(!ok) return;
+
+  try{
+
+    const res = await fetch("/admin/delete-user/" + id,{
+      method:"DELETE"
+    });
+
+    const msg = await res.text();
+
+    alert(msg);
+
+    loadUsers();
+
+  }catch(err){
+
+    alert("Delete failed");
+
+  }
+
+}
+
+/* RESET PASSWORD */
+
+async function resetPassword(id){
+
+  const pass = prompt("Enter new password");
+
+  if(!pass) return;
+
+  try{
+
+    const res = await fetch("/admin/reset-password",{
+
+      method:"POST",
+
+      headers:{
+        "Content-Type":"application/json"
+      },
+
+      body:JSON.stringify({
+        userId:id,
+        newPassword:pass
+      })
+
+    });
+
+    const msg = await res.text();
+
+    alert(msg);
+  }catch(err){
+
+    alert("Reset failed");
+
+  }
+
+}
+
+/* START */
+
+loadUsers();
+
+</script>
+
+</body>
+</html>

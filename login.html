@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khata-Book Login</title>
+
+<style>
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: linear-gradient(-45deg, #e0f7fa, #fafafa, #dbeafe, #f0f9ff);
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 350px;
+    margin: 60px auto;
+}
+
+/* BOX */
+.box {
+    background: #fff;
+    border-radius: 12px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1 {
+    font-family: cursive;
+    margin-bottom: 20px;
+}
+
+/* INPUT */
+.input-group {
+    position: relative;
+    margin: 18px 0;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #dbdbdb;
+    border-radius: 6px;
+    background: #fafafa;
+    outline: none;
+    font-size: 15px;
+}
+
+.input-group label {
+    position: absolute;
+    left: 12px;
+    top: 12px;
+    color: #777;
+    transition: 0.3s;
+    pointer-events: none;
+    background: white;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label {
+    top: -8px;
+    font-size: 11px;
+    padding: 0 4px;
+    color: #0095f6;
+}
+
+/* BUTTON */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 15px;
+    background: #0095f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    position: relative;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #0077cc;
+}
+
+/* LOADER */
+.loader {
+    border: 3px solid #ffffff50;
+    border-top: 3px solid white;
+    border-radius: 50%;
+    width: 16px;
+    height: 16px;
+    animation: spin 0.8s linear infinite;
+    margin: auto;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* DISABLED BUTTON */
+button:disabled {
+    background: #7fbce9;
+    cursor: not-allowed;
+}
+
+/* SIGNUP */
+.signup {
+    text-align: center;
+    font-size: 14px;
+}
+
+.signup a {
+    color: #0095f6;
+    text-decoration: none;
+}
+
+/* FEATURES */
+.features {
+    max-width: 900px;
+    margin: 40px auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 15px;
+    padding: 0 15px;
+}
+
+.card {
+    background: rgba(255,255,255,0.85);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    font-size: 16px;
+}
+
+/* TESTIMONIALS */
+.testimonials {
+    max-width: 700px;
+    margin: 40px auto;
+    padding: 0 15px;
+    text-align: center;
+}
+
+.testimonial {
+    background: #fff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    padding: 20px;
+    background: #ffffffcc;
+    margin-top: 40px;
+    font-size: 15px;
+    box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+}
+
+.footer a {
+    color: #0095f6;
+    text-decoration: none;
+    margin: 0 10px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.footer a:hover {
+    color: #0077cc;
+    text-decoration: underline;
+}
+
+.copyright {
+    margin-top: 10px;
+    color: #666;
+    font-size: 14px;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+
+    h1 {
+        font-size: 24px;
+    }
+
+    .box {
+        padding: 20px;
+    }
+
+    .card {
+        font-size: 14px;
+    }
+
+    .footer {
+        font-size: 14px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="box">
+
+        <h1>Khata-Book</h1>
+
+        <div class="input-group">
+            <input id="username" type="text" placeholder=" " required>
+            <label>Username</label>
+        </div>
+
+        <div class="input-group">
+            <input id="password" type="password" placeholder=" " required>
+            <label>Password</label>
+        </div>
+
+        <button id="loginBtn" onclick="login()">
+            <span id="btnText">Log In</span>
+        </button>
+
+    </div>
+
+    <div class="signup">
+        Don't have an account?
+        <a href="registraion.html">Sign up</a>
+    </div>
+
+</div>
+
+<!-- FEATURES -->
+<div class="features">
+
+    <div class="card">
+        📊 Easy Tracking
+    </div>
+
+    <div class="card">
+        ⚡ Fast & Simple
+    </div>
+
+    <div class="card">
+        🔒 Secure Data
+    </div>
+
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testimonials">
+
+    <h3>What Users Say</h3>
+
+    <div class="testimonial">
+        "Very easy to use!" - Ramesh
+    </div>
+
+    <div class="testimonial">
+        "Saved my time daily!" - Sita
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+
+    <div>
+        <a href="about.html">About Us</a>
+        |
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <div class="copyright">
+        © 2026 Khata-Book. All Rights Reserved.
+    </div>
+
+</div>
+
+<script>
+
+async function login() {
+
+    const btn =
+    document.getElementById("loginBtn");
+
+    const text =
+    document.getElementById("btnText");
+
+    const username =
+    document.getElementById("username").value.trim();
+
+    const password =
+    document.getElementById("password").value.trim();
+
+    // Username validation
+    const usernamePattern =
+    /^[A-Za-z][A-Za-z0-9]*$/;
+
+    // Password validation
+    const passwordPattern =
+    /^[0-9]+$/;
+
+    // Empty check
+    if (!username || !password) {
+
+        alert("Enter username & password");
+        return;
+
+    }
+
+    // Username check
+    if (!usernamePattern.test(username)) {
+
+        alert("Username must start with a letter and contain only letters & numbers");
+        return;
+
+    }
+
+    // Password check
+    if (!passwordPattern.test(password)) {
+
+        alert("Password must contain only numbers");
+        return;
+
+    }
+
+    // START LOADING
+    btn.disabled = true;
+
+    text.innerHTML =
+    '<div class="loader"></div>';
+
+    try {
+
+        const res = await fetch("/login", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                username,
+                password
+            }),
+
+            credentials: "include"
+
+        });
+
+        const msg = await res.text();
+
+        alert(msg);
+
+        if (msg === "Login successful") {
+
+            window.location = "index.html";
+
+        }
+
+    } catch (err) {
+
+        alert("Server error");
+
+    }
+
+    // STOP LOADING
+    btn.disabled = false;
+
+    text.innerHTML = "Log In";
+
+}
+
+</script>
+
+</body>
+</html>

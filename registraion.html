@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khata-Book Sign Up</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    background: linear-gradient(-45deg,#e0f7fa,#fafafa,#dbeafe,#f0f9ff);
+    background-size:400% 400%;
+    animation:gradientBG 10s ease infinite;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+@keyframes gradientBG{
+    0%{background-position:0% 50%;}
+    50%{background-position:100% 50%;}
+    100%{background-position:0% 50%;}
+}
+
+/* CONTAINER */
+.container{
+    width:90%;
+    max-width:350px;
+}
+
+/* BOX */
+.box{
+    background:#fff;
+    border-radius:12px;
+    padding:30px;
+    text-align:center;
+    margin-bottom:12px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.1);
+}
+
+h1{
+    font-family:cursive;
+    margin-bottom:20px;
+}
+
+/* INPUT GROUP */
+.input-group{
+    position:relative;
+    margin:18px 0;
+    text-align:left;
+}
+
+.input-group input{
+    width:100%;
+    padding:12px;
+    border:1px solid #dbdbdb;
+    border-radius:6px;
+    background:#fafafa;
+    outline:none;
+    font-size:15px;
+    box-sizing:border-box;
+}
+
+.input-group label{
+    position:absolute;
+    left:12px;
+    top:12px;
+    color:#777;
+    transition:0.3s;
+    pointer-events:none;
+    background:white;
+}
+
+.input-group input:focus + label,
+.input-group input:not(:placeholder-shown) + label{
+    top:-8px;
+    font-size:11px;
+    padding:0 4px;
+    color:#0095f6;
+}
+
+/* ERROR */
+.error{
+    color:red;
+    font-size:12px;
+    margin-top:5px;
+    display:block;
+}
+
+/* BUTTON */
+button{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#0095f6;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+    font-size:15px;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#0077cc;
+}
+
+button:disabled{
+    background:#7fbce9;
+    cursor:not-allowed;
+}
+
+/* LOADER */
+.loader{
+    border:3px solid #ffffff50;
+    border-top:3px solid white;
+    border-radius:50%;
+    width:16px;
+    height:16px;
+    animation:spin 0.8s linear infinite;
+    margin:auto;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* LOGIN */
+.login{
+    text-align:center;
+    font-size:14px;
+}
+
+.login a{
+    color:#0095f6;
+    text-decoration:none;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    padding:15px;
+    background:#ffffffcc;
+    margin-top:10px;
+    border-radius:10px;
+    font-size:14px;
+}
+
+/* MOBILE */
+@media(max-width:500px){
+
+    .box{
+        padding:22px;
+    }
+
+    h1{
+        font-size:24px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIGNUP BOX -->
+    <div class="box">
+
+        <h1>Khata-Book</h1>
+
+        <form id="signupForm">
+
+            <!-- USERNAME -->
+            <div class="input-group">
+                <input type="text" id="username" placeholder=" " required>
+                <label>Username</label>
+                <small id="userError" class="error"></small>
+            </div>
+
+            <!-- PASSWORD -->
+            <div class="input-group">
+                <input type="password" id="password" placeholder=" " required>
+                <label>Password</label>
+                <small id="passError" class="error"></small>
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="input-group">
+                <input type="password" id="confirm_password" placeholder=" " required>
+                <label>Confirm Password</label>
+                <small id="confirmError" class="error"></small>
+            </div>
+
+            <!-- REFERRAL -->
+            <div class="input-group">
+                <input type="text" id="referral" placeholder=" ">
+                <label>Referral Code (Optional)</label>
+            </div>
+
+            <!-- MAIN ERROR -->
+            <small id="mainError" class="error"></small>
+
+            <!-- BUTTON -->
+            <button id="signupBtn" type="submit">
+                <span id="btnText">Sign Up</span>
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- LOGIN LINK -->
+    <div class="box login">
+        Already have an account?
+        <a href="login.html">Log in</a>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+        © 2026 Khata-Book
+    </div>
+
+</div>
+
+<script>
+
+document.getElementById("signupForm").addEventListener("submit", async function(e){
+
+    e.preventDefault();
+
+    // CLEAR OLD ERRORS
+    document.getElementById("userError").innerText = "";
+    document.getElementById("passError").innerText = "";
+    document.getElementById("confirmError").innerText = "";
+    document.getElementById("mainError").innerText = "";
+
+    const btn = document.getElementById("signupBtn");
+    const text = document.getElementById("btnText");
+
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const confirmPassword = document.getElementById("confirm_password").value.trim();
+    const referral = document.getElementById("referral").value.trim();
+
+    // USERNAME RULE
+    // Must start with letter
+    // Then letters/numbers allowed
+    const usernamePattern = /^[A-Za-z][A-Za-z0-9]*$/;
+
+    // PASSWORD RULE
+    // Only numbers allowed
+    const passwordPattern = /^[0-9]+$/;
+
+    let valid = true;
+
+    // EMPTY CHECK
+    if(!username){
+        document.getElementById("userError").innerText =
+        "Enter username";
+        valid = false;
+    }
+
+    if(!password){
+        document.getElementById("passError").innerText =
+        "Enter password";
+        valid = false;
+    }
+
+    if(!confirmPassword){
+        document.getElementById("confirmError").innerText =
+        "Confirm your password";
+        valid = false;
+    }
+
+    // USERNAME VALIDATION
+    if(username && !usernamePattern.test(username)){
+        document.getElementById("userError").innerText =
+        "Username must start with letter";
+        valid = false;
+    }
+
+    // PASSWORD VALIDATION
+    if(password && !passwordPattern.test(password)){
+        document.getElementById("passError").innerText =
+        "Password must contain only numbers";
+        valid = false;
+    }
+
+    // PASSWORD MATCH
+    if(password && confirmPassword && password !== confirmPassword){
+        document.getElementById("confirmError").innerText =
+        "Passwords do not match";
+        valid = false;
+    }
+
+    // STOP IF INVALID
+    if(!valid) return;
+
+    // START LOADING
+    btn.disabled = true;
+    text.innerHTML = '<div class="loader"></div>';
+
+    try{
+
+        const res = await fetch("/register",{
+            method:"POST",
+            headers:{
+                "Content-Type":"application/json"
+            },
+            body:JSON.stringify({
+                username,
+                password,
+                referral
+            }),
+            credentials:"include"
+        });
+
+        const msg = await res.text();
+
+        // SUCCESS
+        if(msg === "Registered successfully"){
+
+            window.location = "login.html";
+
+        }else{
+
+            document.getElementById("mainError").innerText = msg;
+
+        }
+
+    }catch(err){
+
+        document.getElementById("mainError").innerText =
+        "Server error";
+
+    }
+
+    // STOP LOADING
+    btn.disabled = false;
+    text.innerHTML = "Sign Up";
+
+});
+
+</script>
+
+</body>
+</html>
